@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Velvet's house · Orçamento Familiar</title>
+    <!-- Tailwind + Fonts + Lucide -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+        body { background: radial-gradient(circle at 10% 20%, #0f172a, #020617); }
+        .glass-card { backdrop-filter: blur(12px); background: rgba(30, 41, 59, 0.35); border: 1px solid rgba(71, 85, 105, 0.5); }
+        .custom-scrollbar::-webkit-scrollbar { width: 5px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #1e293b; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #64748b; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #a78bfa; }
+        .logo-gradient { background: linear-gradient(135deg, #c084fc, #818cf8, #38bdf8); background-clip: text; -webkit-background-clip: text; }
+        .shadow-glow { box-shadow: 0 8px 20px -6px rgba(139, 92, 246, 0.25); }
+        input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { opacity: 0.5; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="border-b border-white/10 sticky top-0 z-50 bg-slate-950/80 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- LOGO PROFISSIONAL + MARCA -->
+            <div class="flex items-center gap-3">
+                <div class="relative flex items-center justify-center">
+                    <div class="absolute inset-0 bg-violet-600 blur-xl opacity-30 rounded-full"></div>
+                    <div class="relative w-9 h-9 bg-gradient-to-br from-violet-500 via-indigo-500 to-sky-500 rounded-xl flex items-center justify-center shadow-md shadow-violet-600/20">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
+                    </div>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight flex items-center gap-1">
+                        <span class="logo-gradient">Velvet's</span>
+                        <span class="text-slate-200">house</span>
+                    </h1>
+                    <p class="text-[11px] font-medium text-slate-400 tracking-wide">ORÇAMENTO FAMILIAR · FINANÇAS INTELIGENTES</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="hidden sm:flex items-center gap-1.5 bg-slate-900/70 border border-slate-800 rounded-full px-3 py-1.5">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    <span class="text-xs font-mono text-slate-300">Local sync</span>
+                </div>
+                <button id="reset-demo" class="text-xs bg-slate-800/60 hover:bg-slate-700/80 text-slate-300 px-3 py-1.5 rounded-full transition-all border border-slate-700 flex items-center gap-1">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Demo</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 pb-20">
+
+        <!-- KPI Cards profissionais -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="group bg-slate-900/60 backdrop-blur-sm border border-slate-700/70 rounded-2xl p-5 transition-all duration-200 hover:border-violet-500/40 hover:shadow-lg hover:shadow-violet-500/5">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total entradas</p>
+                        <h3 id="card-entradas" class="text-2xl font-extrabold mt-1 text-emerald-300">R$ 0,00</h3>
+                    </div>
+                    <div class="p-2.5 bg-emerald-500/10 rounded-2xl text-emerald-400 border border-emerald-500/20">
+                        <i data-lucide="arrow-down-to-line" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <div class="mt-3 h-1 w-full bg-slate-800 rounded-full overflow-hidden"><div class="h-full w-0 bg-emerald-500 rounded-full transition-all duration-500"></div></div>
+            </div>
+            <div class="group bg-slate-900/60 backdrop-blur-sm border border-slate-700/70 rounded-2xl p-5 transition-all duration-200 hover:border-rose-500/40">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total saídas</p>
+                        <h3 id="card-saidas" class="text-2xl font-extrabold mt-1 text-rose-300">R$ 0,00</h3>
+                    </div>
+                    <div class="p-2.5 bg-rose-500/10 rounded-2xl text-rose-400 border border-rose-500/20">
+                        <i data-lucide="arrow-up-from-line" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <div class="mt-3 h-1 w-full bg-slate-800 rounded-full overflow-hidden"><div class="h-full w-0 bg-rose-500 rounded-full transition-all duration-500"></div></div>
+            </div>
+            <div class="group bg-slate-900/60 backdrop-blur-sm border border-slate-700/70 rounded-2xl p-5 transition-all duration-200 hover:border-indigo-500/40">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Saldo líquido</p>
+                        <h3 id="card-saldo" class="text-2xl font-extrabold mt-1 text-slate-100">R$ 0,00</h3>
+                    </div>
+                    <div class="p-2.5 bg-indigo-500/10 rounded-2xl text-indigo-400 border border-indigo-500/20">
+                        <i data-lucide="wallet" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <div class="mt-3 h-1 w-full bg-slate-800 rounded-full overflow-hidden"><div id="saldo-progress-bar" class="h-full w-0 bg-indigo-500 rounded-full transition-all duration-500"></div></div>
+            </div>
+            <div class="group bg-gradient-to-br from-violet-900/40 to-slate-800/60 border border-violet-800/40 rounded-2xl p-5 transition-all duration-200 hover:border-violet-600/60">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-violet-300">Disponível / dia</p>
+                        <p class="text-[10px] text-slate-400 leading-3">até fim do mês</p>
+                        <h3 id="card-diario" class="text-2xl font-extrabold mt-1 text-violet-200">R$ 0,00</h3>
+                    </div>
+                    <div class="p-2.5 bg-violet-500/20 rounded-2xl text-violet-300 border border-violet-500/30">
+                        <i data-lucide="calendar-days" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <div class="mt-3 h-1 w-full bg-slate-700/50 rounded-full overflow-hidden"><div class="h-full w-0 bg-violet-400 rounded-full transition-all duration-500"></div></div>
+            </div>
+        </section>
+
+        <!-- área principal: formulário + extrato -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+            <!-- card formulário estilo premium -->
+            <div class="glass-card rounded-2xl p-6 shadow-xl border border-white/5 transition-all">
+                <div class="flex items-center gap-2 border-b border-slate-700/60 pb-4 mb-5">
+                    <div class="p-1.5 bg-violet-500/20 rounded-xl"><i data-lucide="receipt" class="w-5 h-5 text-violet-400"></i></div>
+                    <h2 class="text-base font-bold tracking-wide text-slate-100">Novo lançamento</h2>
+                </div>
+                <form id="finance-form" class="space-y-5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-2">Tipo de fluxo</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button type="button" id="btn-tipo-entrada" data-tipo="entrada" class="tipo-btn py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-emerald-500/10 border border-emerald-500 text-emerald-400 shadow-sm">
+                                <i data-lucide="trending-up" class="w-4 h-4"></i> Entrada
+                            </button>
+                            <button type="button" id="btn-tipo-saida" data-tipo="saida" class="tipo-btn py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-slate-800 border border-slate-700 text-slate-300 hover:border-slate-500">
+                                <i data-lucide="trending-down" class="w-4 h-4"></i> Saída
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Descrição</label>
+                        <input type="text" id="descricao" required placeholder="Ex: Freelancer, Supermercado, Aluguel" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Categoria</label>
+                            <select id="categoria" required class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:border-violet-500 transition"></select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Data</label>
+                            <input type="date" id="data" required class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:border-violet-500 transition">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Valor (R$)</label>
+                        <input type="number" id="valor" step="0.01" required placeholder="0,00" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-4 py-2.5 text-sm font-medium text-white focus:border-violet-500 transition">
+                    </div>
+                    <button type="submit" class="w-full bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-semibold py-3 rounded-xl transition-all shadow-lg shadow-violet-600/20 flex items-center justify-center gap-2 text-sm mt-2">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i> Registrar transação
+                    </button>
+                </form>
+            </div>
+
+            <!-- extrato tabela elegante -->
+            <div class="lg:col-span-2 glass-card rounded-2xl p-6 shadow-xl border border-white/5 flex flex-col">
+                <div class="flex justify-between items-center mb-5 pb-2 border-b border-slate-700/60">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="clipboard-list" class="w-5 h-5 text-violet-400"></i>
+                        <h2 class="text-base font-bold tracking-wide text-slate-100">Extrato financeiro</h2>
+                    </div>
+                    <span id="contador-transacoes" class="text-xs bg-slate-800/70 px-3 py-1 rounded-full text-slate-300 font-mono border border-slate-700">0 itens</span>
+                </div>
+                <div class="overflow-x-auto max-h-[420px] overflow-y-auto custom-scrollbar pr-1">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="sticky top-0 bg-slate-950/90 backdrop-blur-sm z-10">
+                            <tr class="text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-slate-800">
+                                <th class="pb-3 pl-2">Data</th><th class="pb-3">Descrição</th><th class="pb-3">Categoria</th><th class="pb-3 text-right">Valor</th><th class="pb-3 text-center w-12"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-corpo" class="text-sm divide-y divide-slate-800/40"></tbody>
+                    </table>
+                    <div id="estado-vazio" class="py-12 flex flex-col items-center justify-center text-slate-500 gap-2">
+                        <i data-lucide="inbox" class="w-10 h-10 stroke-[1.3]"></i>
+                        <p class="text-sm font-medium">Nenhuma movimentação registrada</p>
+                        <p class="text-xs">Comece adicionando sua primeira entrada ou despesa</p>
+                    </div>
+                </div>
+                <div class="mt-4 pt-3 text-right">
+                    <button id="limpar-dados" class="text-xs text-slate-500 hover:text-rose-400 transition flex items-center gap-1 justify-end"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Limpar histórico</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-center text-slate-500 text-xs py-6 border-t border-slate-800/50 mt-6">
+        <p>Velvet's house · Gestão inteligente de finanças familiares</p>
+    </footer>
+
+    <script>
+        // ===================== CATEGORIAS =====================
+        const CATEGORIAS = {
+            entrada: ['Salário', 'Pró-labore', 'Rendimentos', 'Investimentos', 'Freelancer', 'Outras receitas'],
+            saida: ['Moradia', 'Alimentação', 'Transporte', 'Saúde', 'Educação', 'Lazer', 'Contas Fixas', 'Imprevistos', 'Outros']
+        };
+
+        // dados globais
+        let transacoes = [];
+        let tipoSelecionado = 'entrada';
+
+        // DOM elements
+        const form = document.getElementById('finance-form');
+        const selectCategoria = document.getElementById('categoria');
+        const inputData = document.getElementById('data');
+        const tabelaCorpo = document.getElementById('tabela-corpo');
+        const estadoVazioDiv = document.getElementById('estado-vazio');
+        const contadorSpan = document.getElementById('contador-transacoes');
+        const resetDemoBtn = document.getElementById('reset-demo');
+        const limparDadosBtn = document.getElementById('limpar-dados');
+
+        // Atualiza dropdown categoria baseado no tipo
+        function atualizarCategorias() {
+            const lista = CATEGORIAS[tipoSelecionado] || CATEGORIAS.saida;
+            selectCategoria.innerHTML = '';
+            lista.forEach(cat => {
+                const opt = document.createElement('option');
+                opt.value = cat;
+                opt.textContent = cat;
+                selectCategoria.appendChild(opt);
+            });
+        }
+
+        // Estilo dinâmico dos botões tipo
+        function aplicarEstiloTipo() {
+            const btnEntrada = document.getElementById('btn-tipo-entrada');
+            const btnSaida = document.getElementById('btn-tipo-saida');
+            if (tipoSelecionado === 'entrada') {
+                btnEntrada.className = "tipo-btn py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-emerald-500/15 border border-emerald-500 text-emerald-400 shadow-md";
+                btnSaida.className = "tipo-btn py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-slate-800 border border-slate-700 text-slate-300 hover:border-slate-500";
+            } else {
+                btnSaida.className = "tipo-btn py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-rose-500/15 border border-rose-500 text-rose-400 shadow-md";
+                btnEntrada.className = "tipo-btn py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-slate-800 border border-slate-700 text-slate-300 hover:border-slate-500";
+            }
+            // atualiza icones lucide após mudança visual
+            if (window.lucide) lucide.createIcons();
+        }
+
+        window.setTipo = (tipo) => {
+            tipoSelecionado = tipo;
+            atualizarCategorias();
+            aplicarEstiloTipo();
+        };
+
+        // salvar dados no localStorage
+        function salvarTransacoes() {
+            localStorage.setItem('@velvethouse:transacoes_v2', JSON.stringify(transacoes));
+        }
+
+        function carregarTransacoes() {
+            const stored = localStorage.getItem('@velvethouse:transacoes_v2');
+            if (stored) {
+                transacoes = JSON.parse(stored);
+            } else {
+                // dados de demonstração elegantes
+                transacoes = [
+                    { id: Date.now()+1, tipo: 'entrada', descricao: 'Salário Mensal', categoria: 'Salário', valor: 6850.00, data: new Date().toISOString().split('T')[0] },
+                    { id: Date.now()+2, tipo: 'saida', descricao: 'Aluguel + Condomínio', categoria: 'Moradia', valor: 1850.00, data: new Date().toISOString().split('T')[0] },
+                    { id: Date.now()+3, tipo: 'saida', descricao: 'Supermercado', categoria: 'Alimentação', valor: 790.50, data: new Date().toISOString().split('T')[0] },
+                    { id: Date.now()+4, tipo: 'saida', descricao: 'Farmácia', categoria: 'Saúde', valor: 132.90, data: new Date().toISOString().split('T')[0] },
+                ];
+                salvarTransacoes();
+            }
+            transacoes.sort((a,b) => new Date(b.data) - new Date(a.data));
+        }
+
+        // renderizar extrato
+        function renderizarTabela() {
+            const mesAtual = new Date().getMonth();
+            const anoAtual = new Date().getFullYear();
+            const transacoesFiltradas = transacoes.filter(t => {
+                const dataT = new Date(t.data);
+                return dataT.getMonth() === mesAtual && dataT.getFullYear() === anoAtual;
+            });
+
+            if (transacoesFiltradas.length === 0) {
+                tabelaCorpo.innerHTML = '';
+                estadoVazioDiv.style.display = 'flex';
+                contadorSpan.innerText = '0 lançamentos';
+                return;
+            }
+            estadoVazioDiv.style.display = 'none';
+            contadorSpan.innerText = `${transacoesFiltradas.length} lançamento${transacoesFiltradas.length !== 1 ? 's' : ''}`;
+
+            tabelaCorpo.innerHTML = transacoesFiltradas.map(t => `
+                <tr class="hover:bg-slate-800/30 transition-colors group">
+                    <td class="py-3 pl-2 font-mono text-xs text-slate-300">${formatarDataBR(t.data)}</td>
+                    <td class="py-3 font-medium text-slate-200 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full ${t.tipo === 'entrada' ? 'bg-emerald-500' : 'bg-rose-500'}"></span>${escapeHtml(t.descricao)}</td>
+                    <td class="py-3 text-slate-400 text-xs"><span class="bg-slate-800/50 px-2 py-0.5 rounded-full">${escapeHtml(t.categoria)}</span></td>
+                    <td class="py-3 text-right font-semibold ${t.tipo === 'entrada' ? 'text-emerald-400' : 'text-rose-400'}">${t.tipo === 'entrada' ? '+ ' : '- '} ${formatarMoeda(t.valor)}</td>
+                    <td class="py-3 text-center"><button onclick="excluirTransacao('${t.id}')" class="opacity-0 group-hover:opacity-100 transition text-slate-500 hover:text-rose-400"><i data-lucide="x-circle" class="w-4 h-4"></i></button></td>
+                </tr>
+            `).join('');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function formatarDataBR(dataISO) {
+            const [ano, mes, dia] = dataISO.split('-');
+            return `${dia}/${mes}/${ano}`;
+        }
+
+        function formatarMoeda(valor) {
+            return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        function escapeHtml(str) { if(!str) return ''; return str.replace(/[&<>]/g, function(m){if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+
+        window.excluirTransacao = (id) => {
+            transacoes = transacoes.filter(t => t.id != id);
+            salvarTransacoes();
+            atualizarTodosIndicadores();
+        };
+
+        function calcularKPIs() {
+            const mesAtual = new Date().getMonth(), anoAtual = new Date().getFullYear();
+            let entradas = 0, saidas = 0;
+            transacoes.forEach(t => {
+                const dataT = new Date(t.data);
+                if(dataT.getMonth() === mesAtual && dataT.getFullYear() === anoAtual){
+                    if(t.tipo === 'entrada') entradas += t.valor;
+                    else saidas += t.valor;
+                }
+            });
+            const saldo = entradas - saidas;
+            const hoje = new Date();
+            const ultimoDia = new Date(anoAtual, mesAtual+1, 0).getDate();
+            let diasRestantes = ultimoDia - hoje.getDate();
+            if(diasRestantes < 0) diasRestantes = 0;
+            const diario = diasRestantes > 0 && saldo > 0 ? saldo / diasRestantes : 0;
+            return { entradas, saidas, saldo, diario, diasRestantes };
+        }
+
+        function atualizarCards(kpis) {
+            document.getElementById('card-entradas').innerText = formatarMoeda(kpis.entradas);
+            document.getElementById('card-saidas').innerText = formatarMoeda(kpis.saidas);
+            document.getElementById('card-saldo').innerText = formatarMoeda(kpis.saldo);
+            document.getElementById('card-diario').innerText = formatarMoeda(kpis.diario);
+            const saldoElem = document.getElementById('card-saldo');
+            if(kpis.saldo >= 0) saldoElem.className = "text-2xl font-extrabold mt-1 text-emerald-200";
+            else saldoElem.className = "text-2xl font-extrabold mt-1 text-rose-200";
+            
+            // barrinha progresso saldo relativo
+            const totalReceitas = kpis.entradas;
+            const progressPercent = totalReceitas > 0 ? (kpis.saldo / totalReceitas) * 100 : 0;
+            const progBar = document.getElementById('saldo-progress-bar');
+            if(progBar) progBar.style.width = `${Math.min(100, Math.max(0, progressPercent))}%`;
+            const corFinal = kpis.saldo >=0 ? 'bg-indigo-500' : 'bg-rose-500';
+            progBar.className = `h-full ${corFinal} rounded-full transition-all duration-500`;
+        }
+
+        function atualizarTodosIndicadores() {
+            const kpis = calcularKPIs();
+            atualizarCards(kpis);
+            renderizarTabela();
+            salvarTransacoes();
+            if(window.lucide) lucide.createIcons();
+        }
+
+        // submit do formulário
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const descricao = document.getElementById('descricao').value.trim();
+            const categoria = selectCategoria.value;
+            const dataRaw = inputData.value;
+            let valor = parseFloat(document.getElementById('valor').value);
+            if(isNaN(valor) || valor <= 0) { alert('Insira um valor válido maior que zero.'); return; }
+            if(!descricao) { alert('Descrição é obrigatória.'); return; }
+            if(!dataRaw) { alert('Data inválida.'); return; }
+
+            const novaTransacao = {
+                id: Date.now() + Math.random() * 1000,
+                tipo: tipoSelecionado,
+                descricao: descricao,
+                categoria: categoria,
+                valor: valor,
+                data: dataRaw
+            };
+            transacoes.push(novaTransacao);
+            transacoes.sort((a,b)=> new Date(b.data) - new Date(a.data));
+            salvarTransacoes();
+            atualizarTodosIndicadores();
+            form.reset();
+            inputData.value = new Date().toISOString().split('T')[0];
+            document.getElementById('descricao').value = '';
+            document.getElementById('valor').value = '';
+            atualizarCategorias();
+            aplicarEstiloTipo();
+            lucide.createIcons();
+        });
+
+        // reset demo (carrega os dados iniciais bonitos)
+        resetDemoBtn.addEventListener('click', () => {
+            transacoes = [
+                { id: Date.now()+101, tipo: 'entrada', descricao: 'Salário Mensal', categoria: 'Salário', valor: 7240.00, data: new Date().toISOString().split('T')[0] },
+                { id: Date.now()+102, tipo: 'saida', descricao: 'Aluguel', categoria: 'Moradia', valor: 2100.00, data: new Date().toISOString().split('T')[0] },
+                { id: Date.now()+103, tipo: 'saida', descricao: 'Mercado e Alimentação', categoria: 'Alimentação', valor: 890.45, data: new Date().toISOString().split('T')[0] },
+                { id: Date.now()+104, tipo: 'saida', descricao: 'Internet + Streaming', categoria: 'Contas Fixas', valor: 189.90, data: new Date().toISOString().split('T')[0] },
+                { id: Date.now()+105, tipo: 'entrada', descricao: 'Freela Design', categoria: 'Freelancer', valor: 1250.00, data: new Date().toISOString().split('T')[0] },
+            ];
+            salvarTransacoes();
+            atualizarTodosIndicadores();
+        });
+
+        limparDadosBtn.addEventListener('click', () => {
+            if(confirm('Remover TODAS as transações permanentemente?')) {
+                transacoes = [];
+                salvarTransacoes();
+                atualizarTodosIndicadores();
+            }
+        });
+
+        // inicialização
+        carregarTransacoes();
+        inputData.value = new Date().toISOString().split('T')[0];
+        atualizarCategorias();
+        aplicarEstiloTipo();
+        atualizarTodosIndicadores();
+        lucide.createIcons();
+
+        // eventos manuais para botões de tipo
+        document.getElementById('btn-tipo-entrada').addEventListener('click', () => setTipo('entrada'));
+        document.getElementById('btn-tipo-saida').addEventListener('click', () => setTipo('saida'));
+    </script>
+</body>
+</html>
